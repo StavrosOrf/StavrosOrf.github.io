@@ -136,7 +136,7 @@
       </nav>
     </div>
     <div class="so-intro__interests">
-      <h2 class="so-interests-title">Research interests</h2>
+      <h2 class="so-intro__section-title">Research interests</h2>
       <ul>
         <li>Reinforcement Learning</li>
         <li>Physics-Informed ML</li>
@@ -145,32 +145,23 @@
         <li>Multi-Agent Systems</li>
       </ul>
     </div>
-    <div class="so-intro__edu" aria-label="Education">
-      <div class="so-intro__edu-item">
-        <span class="so-intro__edu-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span>
-        <span class="so-intro__edu-text">
+    <section class="so-intro__edu" aria-labelledby="education-heading">
+      <h2 class="so-intro__section-title" id="education-heading">Education</h2>
+      <ul class="so-intro__edu-list" role="list">
+        <li>
           <span class="so-intro__edu-degree">PhD, Electrical Engineering, Mathematics &amp; Computer Science</span>
-          <span class="so-intro__edu-meta">TU Delft</span>
-          <span class="so-intro__edu-meta">2023 – 2026</span>
-        </span>
-      </div>
-      <div class="so-intro__edu-item">
-        <span class="so-intro__edu-icon" aria-hidden="true"><i class="fas fa-microchip"></i></span>
-        <span class="so-intro__edu-text">
+          <span class="so-intro__edu-meta">TU Delft, 2023–2026</span>
+        </li>
+        <li>
           <span class="so-intro__edu-degree">MSc, Electrical &amp; Computer Engineering</span>
-          <span class="so-intro__edu-meta">TU Crete</span>
-          <span class="so-intro__edu-meta">2021 – 2022</span>
-        </span>
-      </div>
-      <div class="so-intro__edu-item">
-        <span class="so-intro__edu-icon" aria-hidden="true"><i class="fas fa-university"></i></span>
-        <span class="so-intro__edu-text">
+          <span class="so-intro__edu-meta">TU Crete, 2021–2022</span>
+        </li>
+        <li>
           <span class="so-intro__edu-degree">BSc &amp; MEng, Electrical &amp; Computer Engineering</span>
-          <span class="so-intro__edu-meta">TU Crete</span>
-          <span class="so-intro__edu-meta">2015 – 2021</span>
-        </span>
-      </div>
-    </div>
+          <span class="so-intro__edu-meta">TU Crete, 2015–2021</span>
+        </li>
+      </ul>
+    </section>
     <blockquote class="so-intro__statement">
       <p>“I envision intelligent AI systems as a key force in the energy transition: autonomous, resilient, and trustworthy in real-world operation.”</p>
     </blockquote>
@@ -188,7 +179,7 @@
         <div class="so-research-item__text">
           <h3 class="so-h3">EV-GNN</h3>
           <p class="so-research-item__summary">Graph reinforcement learning for fleet charging.</p>
-          <p>The study evaluated charging coordination in a simulation with 1,000 charge points.</p>
+          <p>In a simulation with 1,000 charge points, SAC EV-GNN reduced mean energy error from 17 MWh to 11 MWh compared with standard SAC.</p>
           <div class="so-pub__links">
             <a class="so-btn so-btn--secondary so-btn--sm" href="https://doi.org/10.1038/s44172-025-00457-8" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i>Paper</a>
             <a class="so-btn so-btn--secondary so-btn--sm" href="https://github.com/StavrosOrf/EV-GNN" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i>Code</a>
@@ -197,7 +188,7 @@
           </div>
         </div>
         <figure class="so-research-item__figure">
-          <a href="figures/evgnn_frame.webp" aria-label="Open the full-size EV-GNN diagram">
+          <a href="figures/evgnn_frame.webp" aria-haspopup="dialog" aria-controls="image-dialog" aria-label="Enlarge the EV-GNN diagram" data-image-title="EV-GNN architecture">
             <img src="figures/evgnn_frame.webp" width="900" height="553" alt="Graph neural network actor and critic for electric vehicle charging" loading="lazy" />
           </a>
           <figcaption>EV-GNN uses the structure of the charging network to make decisions.</figcaption>
@@ -217,10 +208,30 @@
           </div>
         </div>
         <figure class="so-research-item__figure">
-          <a href="figures/ev2gym_frame.webp" aria-label="Open the full-size EV2Gym diagram">
+          <a href="figures/ev2gym_frame.webp" aria-haspopup="dialog" aria-controls="image-dialog" aria-label="Enlarge the EV2Gym diagram" data-image-title="EV2Gym simulation workflow">
             <img src="figures/ev2gym_frame.webp" width="1000" height="290" alt="Diagram of the EV2Gym charging simulation workflow" loading="lazy" />
           </a>
           <figcaption>EV2Gym models vehicles, charging stations, and distribution transformers.</figcaption>
+        </figure>
+      </article>
+
+      <article class="so-research-item so-research-item--wide-figure">
+        <div class="so-research-item__text">
+          <h3 class="so-h3">PowerFlowNet</h3>
+          <p class="so-research-item__summary">Power-flow approximation with graph neural networks.</p>
+          <p>PowerFlowNet uses the grid topology and specified bus values to estimate unknown voltages and power injections.</p>
+          <div class="so-pub__links">
+            <a class="so-btn so-btn--secondary so-btn--sm" href="https://doi.org/10.1016/j.ijepes.2024.110112" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i>Paper</a>
+            <a class="so-btn so-btn--secondary so-btn--sm" href="https://github.com/StavrosOrf/PoweFlowNet" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i>Code</a>
+            <a class="so-btn so-btn--secondary so-btn--sm" href="files/2024/powerflownet-power-flow-graph-neural-networks-2024.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
+            <button class="so-btn so-btn--secondary so-btn--sm so-cite-trigger" type="button" data-cite-key="lin2024powerflownet"><i class="fas fa-quote-right" aria-hidden="true"></i>Cite</button>
+          </div>
+        </div>
+        <figure class="so-research-item__figure">
+          <a href="figures/powerflownet_frame.webp" aria-haspopup="dialog" aria-controls="image-dialog" aria-label="Enlarge the PowerFlowNet diagram" data-image-title="PowerFlowNet architecture">
+            <img src="figures/powerflownet_frame.webp" width="900" height="261" alt="PowerFlowNet architecture from input grid graph through the mask encoder and PowerFlowConv layers to the output graph" loading="lazy" />
+          </a>
+          <figcaption>PowerFlowNet encodes known bus values and exchanges information along grid connections.</figcaption>
         </figure>
       </article>
     </div>
@@ -234,7 +245,7 @@
     </div>
     <div class="so-newsfeature">
       <article class="so-newscard">
-        <figure class="so-newscard__media">
+        <figure class="so-newscard__media so-newscard__media--defense">
           <img src="figures/news_phd_defense.webp" width="1200" height="675" alt="PhD defense ceremony at TU Delft: Stavros Orfanoudakis stands before the doctoral committee, with the thesis title on screen" loading="lazy" />
         </figure>
         <div class="so-newscard__body">
@@ -250,7 +261,7 @@
         </div>
       </article>
       <article class="so-newscard">
-        <figure class="so-newscard__media">
+        <figure class="so-newscard__media so-newscard__media--setn">
           <img src="figures/news_setn2026_award.webp" width="1024" height="576" alt="Receiving the Best Student Paper Award on stage at SETN 2026 in Chania, Crete" loading="lazy" />
         </figure>
         <div class="so-newscard__body">
@@ -271,7 +282,7 @@
             <time class="so-news-date" datetime="2026-03">Mar 2026</time>
             <div class="so-newslog__media">
               <p>Awarded <em>Best PowerWeb Paper Award 2025</em> and nominated for Best Energy Paper for our <a href="#pub-ev-gnn">Graph-RL EV coordination</a> work.</p>
-              <a class="so-newslog__photo" href="figures/news_powerweb_award_full.webp" target="_blank" rel="noopener" aria-label="Open full photo of the Best PowerWeb Paper 2025 award">
+              <a class="so-newslog__photo" href="figures/news_powerweb_award_full.webp" aria-haspopup="dialog" aria-controls="image-dialog" aria-label="Enlarge the Best PowerWeb Paper Award photo" data-image-title="Best PowerWeb Paper Award 2025">
                 <img src="figures/news_powerweb_award.webp" width="420" height="420" alt="Holding the Best PowerWeb Paper 2025 winner board at TU Delft" loading="lazy" />
               </a>
             </div>
@@ -395,7 +406,7 @@
         <div class="so-pub__byline">Marcel Esser, <u>Stavros Orfanoudakis</u>, Omid Homaee, Vahid Vahidinasab, Pedro P. Vergara, Alfio Spina. <em>Scientific Data</em>, 2025.</div>
         <div class="so-pub__links">
           <a class="so-btn so-btn--secondary so-btn--sm" href="https://doi.org/10.1038/s41597-025-05524-5" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i>Paper</a>
-          <a class="so-btn so-btn--secondary so-btn--sm so-btn--dataset" href="https://doi.org/10.5281/zenodo.14065331" target="_blank" rel="noopener"><i class="fas fa-database" aria-hidden="true"></i>Dataset</a>
+          <a class="so-btn so-btn--secondary so-btn--sm" href="https://doi.org/10.5281/zenodo.14065331" target="_blank" rel="noopener"><i class="fas fa-database" aria-hidden="true"></i>Dataset</a>
           <a class="so-btn so-btn--secondary so-btn--sm" href="files/2025/high-temporal-resolution-electric-vehicle-charging-profiles-2025.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
           <button class="so-btn so-btn--secondary so-btn--sm so-cite-trigger" type="button" data-cite-key="esser2025dataset"><i class="fas fa-quote-right" aria-hidden="true"></i>Cite</button>
         </div>
@@ -1042,6 +1053,15 @@
   </section>
 </main>
 
+<dialog class="so-photo-dialog" id="image-dialog" aria-labelledby="image-dialog-title">
+  <div class="so-photo-dialog__head">
+    <h2 class="so-h3" id="image-dialog-title"></h2>
+    <form method="dialog">
+      <button class="so-btn so-btn--secondary so-btn--sm" type="submit" autofocus>Close</button>
+    </form>
+  </div>
+</dialog>
+
 <dialog class="so-cite-dialog" id="cite-dialog" aria-labelledby="cite-dialog-title">
   <div class="so-cite-dialog__head">
     <div>
@@ -1077,6 +1097,23 @@
 </footer>
 
 <script>
+const imageDialog = document.getElementById('image-dialog');
+const imageDialogTitle = document.getElementById('image-dialog-title');
+const imageDialogPhoto = new Image();
+imageDialog.append(imageDialogPhoto);
+
+document.querySelectorAll('a[aria-controls="image-dialog"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (typeof imageDialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    imageDialogTitle.textContent = link.dataset.imageTitle;
+    imageDialogPhoto.alt = link.querySelector('img').alt;
+    imageDialogPhoto.src = link.href;
+    imageDialog.classList.toggle('so-photo-dialog--wide', link.parentElement.classList.contains('so-research-item__figure'));
+    imageDialog.showModal();
+  });
+});
+
 const citeDialog = document.getElementById('cite-dialog');
 const citeDialogTitle = document.getElementById('cite-dialog-title');
 const citeDialogCode = document.getElementById('cite-dialog-code');
