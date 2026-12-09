@@ -154,167 +154,61 @@
   };
 
   const setupSectionNavigation = () => {
-    const sections = Array.from(document.querySelectorAll('[data-nav-section]'));
-    const navLinks = Array.from(document.querySelectorAll('.so-nav__tab[href^="#"]'));
-    if (!sections.length || !navLinks.length) {
-      return;
-    }
+    const nav = document.querySelector('.so-nav');
+    const links = Array.from(document.querySelectorAll('.so-nav__tab[href^="#"]'));
+    const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+    if (!nav || !sections.length || sections.some((section) => !section)) return;
 
-    const linksByHash = new Map(navLinks.map((link) => [link.getAttribute('href'), link]));
-    const tabSections = sections.filter((section) => section.id && linksByHash.has(`#${section.id}`));
-
-    const setActiveSection = (sectionId) => {
-      navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.getAttribute('href') === `#${sectionId}`);
+    const updateActiveLink = () => {
+      const readingPosition = nav.getBoundingClientRect().bottom + 16;
+      let activeIndex = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= readingPosition) activeIndex = index;
+      });
+      links.forEach((link, index) => {
+        const active = index === activeIndex;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
       });
     };
 
-    navLinks.forEach((link) => {
-      link.addEventListener('click', (event) => {
-        const hash = link.getAttribute('href');
-        if (!hash || !hash.startsWith('#')) {
-          return;
-        }
-        const target = document.querySelector(hash);
-        if (!target) {
-          return;
-        }
-
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.replaceState(null, '', hash);
-        setActiveSection(target.id);
-      });
-    });
-
-    const updatePanelVisibility = (visibleId) => {
-      sections.forEach((section) => {
-        section.classList.toggle('is-visible', section.id === visibleId);
+    let frame = 0;
+    const queueUpdate = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveLink();
       });
     };
-
-    const updateActiveTabByScrollPosition = () => {
-      if (!tabSections.length) {
-        return;
-      }
-
-      const navHeight = document.querySelector('.so-nav')?.offsetHeight || 0;
-      const anchorY = window.scrollY + navHeight + 20;
-      let currentSection = tabSections[0];
-
-      tabSections.forEach((section) => {
-        if (section.offsetTop <= anchorY) {
-          currentSection = section;
-        }
-      });
-
-      setActiveSection(currentSection.id);
+    const syncHeaderHeight = () => {
+      document.documentElement.style.setProperty('--nav-h', `${nav.offsetHeight}px`);
+      queueUpdate();
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (!visibleEntries.length) {
-          return;
-        }
-
-        const active = visibleEntries[0].target;
-        const activeTabEntry = visibleEntries.find((entry) =>
-          entry.target.id && linksByHash.has(`#${entry.target.id}`)
-        );
-
-        if (activeTabEntry) {
-          setActiveSection(activeTabEntry.target.id);
-        }
-
-        updatePanelVisibility(active.id);
-      },
-      {
-        root: null,
-        threshold: [0.15, 0.3, 0.55, 0.75],
-        rootMargin: '-14% 0px -52% 0px'
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    let isTicking = false;
-    const queueActiveTabUpdate = () => {
-      if (isTicking) {
-        return;
-      }
-      isTicking = true;
-      window.requestAnimationFrame(() => {
-        updateActiveTabByScrollPosition();
-        isTicking = false;
-      });
-    };
-
-    window.addEventListener('scroll', queueActiveTabUpdate, { passive: true });
-    window.addEventListener('resize', queueActiveTabUpdate);
-
-    const initialHash = window.location.hash;
-    const initialLink = initialHash ? linksByHash.get(initialHash) : null;
-    const initialSection = initialLink ? document.querySelector(initialHash) : tabSections[0];
-    if (initialSection) {
-      setActiveSection(initialSection.id);
-      updatePanelVisibility(initialSection.id);
-    }
-
-    updateActiveTabByScrollPosition();
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', syncHeaderHeight);
+    if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(nav);
+    syncHeaderHeight();
   };
 
-  // Show the newest N news items (photo cards count first); older timeline entries
-  // move into an always-visible, independently scrolling "Earlier news" panel.
-  const setupNewsArchive = () => {
-    const section = document.querySelector('[data-news]');
-    const timeline = section?.querySelector('.so-timeline');
-    if (!section || !timeline) {
-      return;
-    }
+  const setupFooterClearance = () => {
+    const footer = document.querySelector('.so-foot');
+    if (!footer) return;
 
-    const limit = Number.parseInt(section.dataset.newsVisible, 10) || 5;
-    const featuredCount = section.querySelectorAll('.so-newscard').length;
-    const items = Array.from(timeline.querySelectorAll(':scope > .so-tl-item'));
-    const older = items.slice(Math.max(0, limit - featuredCount));
-    if (!older.length) {
-      return;
-    }
-
-    const yearOf = (item) => item.querySelector('.so-tl-year')?.textContent.trim() || '';
-    const range = `${yearOf(older[older.length - 1])} – ${yearOf(older[0])}`;
-
-    const archive = document.createElement('div');
-    archive.className = 'so-news-archive';
-    archive.innerHTML = `
-      <div class="so-news-archive__head">
-        <h3 class="so-news-archive__title">Earlier news</h3>
-        <span class="so-news-archive__range">${range}</span>
-      </div>
-      <div class="so-news-archive__scroll" tabindex="0" role="region" aria-label="Earlier news">
-        <div class="so-timeline so-timeline--archive"></div>
-      </div>
-      <div class="so-news-archive__hint" aria-hidden="true"><i class="fas fa-chevron-down"></i>Scroll for more</div>`;
-
-    const list = archive.querySelector('.so-timeline--archive');
-    older.forEach((item) => list.appendChild(item));
-    timeline.after(archive);
-
-    const scroller = archive.querySelector('.so-news-archive__scroll');
-    const updateFades = () => {
-      const max = scroller.scrollHeight - scroller.clientHeight;
-      scroller.classList.toggle('is-scrolled', scroller.scrollTop > 4);
-      archive.classList.toggle('is-end', scroller.scrollTop >= max - 4);
+    const syncFooterHeight = () => {
+      document.documentElement.style.setProperty('--foot-h', `${footer.offsetHeight}px`);
     };
-    scroller.addEventListener('scroll', updateFades, { passive: true });
-    window.addEventListener('resize', updateFades);
-    updateFades();
+
+    window.addEventListener('resize', syncFooterHeight);
+    if ('ResizeObserver' in window) new ResizeObserver(syncFooterHeight).observe(footer);
+    syncFooterHeight();
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    setupNewsArchive();
     applyTheme(document.documentElement.dataset.theme || initialTheme);
 
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
@@ -324,6 +218,7 @@
         applyTheme(nextTheme);
       });
     });
+    setupFooterClearance();
     setupSectionNavigation();
     updateGitHubIndicators();
     updateGitHubAccountTotals();

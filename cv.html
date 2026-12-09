@@ -1,15 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Redirecting to Home</title>
-<meta name="robots" content="noindex, follow" />
-<meta http-equiv="refresh" content="0; url=https://www.stavrosorfanoudakis.com/" />
-<link rel="canonical" href="https://www.stavrosorfanoudakis.com/" />
-<script>window.location.replace('https://www.stavrosorfanoudakis.com/');</script>
+<title>CV | Stavros Orfanoudakis</title>
+<meta name="description" content="Academic CV of Stavros Orfanoudakis, postdoctoral researcher at TU Delft." />
+<meta name="theme-color" content="#131816" />
+<link rel="canonical" href="https://www.stavrosorfanoudakis.com/cv.html" />
+<link rel="icon" type="image/png" href="figures/letter-s.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="script.js" defer></script>
 </head>
-<body>
-<p>Redirecting to <a href="https://www.stavrosorfanoudakis.com/">Home</a>...</p>
+<body class="so-root">
+  <a class="so-skip" href="#main-content">Skip to content</a>
+  <header class="so-nav">
+    <div class="so-nav__inner">
+      <a class="so-nav__brand" href="index.html">
+        <span class="so-nav__mono" aria-hidden="true">S.</span>
+        <span class="so-nav__name">Stavros Orfanoudakis</span>
+      </a>
+      <div class="so-nav__actions">
+        <nav class="so-nav__tabs" aria-label="Main navigation">
+          <a class="so-nav__tab" href="index.html">Home</a>
+          <a class="so-nav__tab" href="index.html#publications">Publications</a>
+          <a class="so-nav__tab" href="index.html#projects">Projects</a>
+          <a class="so-nav__tab" href="index.html#teaching">Teaching</a>
+        </nav>
+        <button class="so-btn so-btn--secondary so-btn--sm so-theme-toggle so-cv__theme" type="button" data-theme-toggle aria-label="Switch to light mode">
+          <span data-theme-label>Light mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="so-page so-panel--cv" id="main-content" tabindex="-1">
+    <article class="so-cv">
+      <header class="so-cv__header">
+        <h1 class="so-h1">Stavros Orfanoudakis</h1>
+        <p class="so-lead">Academic CV</p>
+        <p>AI for Sequential Decision Making. Postdoctoral researcher at TU Delft.</p>
+        <div class="so-cv__links">
+          <a class="so-btn so-btn--primary so-btn--sm so-cv__download" href="files/cv.pdf" download="Stavros-Orfanoudakis-CV.pdf">Download CV (PDF)</a>
+          <a href="mailto:s.n.orfanoudakis@gmail.com">Email</a>
+          <a href="https://scholar.google.com/citations?user=flE6u1oAAAAJ">Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-0767-9488">ORCID</a>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="so-h3">Research appointments</h2>
+        <ul class="so-cv__list">
+          <li><strong>Postdoctoral researcher</strong>, <a href="https://www.tudelft.nl/en/eemcs/the-faculty/departments/electrical-sustainable-energy/intelligent-electrical-power-grids-iepg-group/">Intelligent Electrical Power Grids group</a>, TU Delft</li>
+          <li><strong>Research scholar</strong>, <a href="https://psl.ee.ethz.ch/">Power Systems Laboratory</a>, ETH Zürich, 2026</li>
+          <li><strong>Visiting researcher</strong>, <a href="https://ctl.mit.edu/">Center for Transportation &amp; Logistics</a>, MIT, 2025</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="so-h3">Education</h2>
+        <ul class="so-cv__list">
+          <li><strong>PhD, cum laude</strong>, TU Delft, 2023–2026. <a href="https://repository.tudelft.nl/record/uuid:6c2a906f-69c3-43b0-81d1-fb7cd2d3b793">Scalable Reinforcement Learning for Optimal Electric Vehicle Charging</a>.</li>
+          <li><strong>MSc, Electrical and Computer Engineering</strong>, Technical University of Crete, 2021–2022. <a href="https://dias.library.tuc.gr/handle/123456789/27726">A Novel Smart Grid Flexibility Aggregation Framework</a>.</li>
+          <li><strong>Engineering Diploma, Electrical and Computer Engineering</strong>, Technical University of Crete, 2015–2021. <a href="https://dias.library.tuc.gr/handle/123456789/22909">Developing an Autonomous Agent for Automated Electricity Trading</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="so-h3">Selected publications and software</h2>
+        <ul class="so-cv__list">
+          <li><a href="index.html#pub-ev-gnn">Scalable Reinforcement Learning for Large-Scale Coordination of Electric Vehicles Using Graph Neural Networks</a>, <em>Communications Engineering</em>, 2025.</li>
+          <li><a href="https://doi.org/10.1109/TITS.2024.3510945">EV2Gym: A Flexible V2G Simulator for EV Smart Charging Research and Benchmarking</a>, <em>IEEE Transactions on Intelligent Transportation Systems</em>. <a href="https://ev2gym.readthedocs.io/en/latest/">Software documentation</a>.</li>
+        </ul>
+        <div class="so-cv__links">
+          <a href="index.html#publications">All publications and theses</a>
+          <a href="index.html#projects">Research software</a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="so-h3">Selected awards</h2>
+        <ul class="so-cv__list">
+          <li>Best Student Paper Award, SETN 2026</li>
+          <li>Best PowerWeb Paper Award 2025, TU Delft</li>
+          <li>Editor’s Choice 2025, <em>Communications Engineering</em></li>
+          <li>First place, Power Trading Agent Competition, 2020, with TUC-TAC</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="so-h3">Teaching and supervision</h2>
+        <p>Guest lectures and tutorials on reinforcement learning at TU Delft. Teaching assistant for Artificial Intelligence and Multiagent Systems at the Technical University of Crete. <a href="index.html#teaching">Courses and supervised projects</a>.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="so-foot">
+    <div class="so-foot__inner">
+      <span class="so-foot__c">© 2026 Stavros Orfanoudakis</span>
+      <nav class="so-foot__social" aria-label="Profile links">
+        <div class="so-foot__group" role="group" aria-label="Research profiles">
+          <a href="https://scholar.google.com/citations?user=flE6u1oAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fab fa-google-scholar" aria-hidden="true"></i><span class="so-foot__label">Google Scholar</span></a>
+          <a href="https://orcid.org/0000-0002-0767-9488" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i><span class="so-foot__label">ORCID</span></a>
+          <a href="https://github.com/StavrosOrf" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span class="so-foot__label">GitHub</span></a>
+        </div>
+        <div class="so-foot__group" role="group" aria-label="Other profiles">
+          <a href="https://dblp.org/pid/297/4593.html" target="_blank" rel="noopener" title="DBLP" aria-label="DBLP"><img class="so-icon-dblp" src="figures/dblp.svg" width="18" height="18" alt="" /></a>
+          <a href="https://www.linkedin.com/in/stavros-orfanoudakis/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="https://www.researchgate.net/profile/Stavros-Orfanoudakis?ev=prf_overview" target="_blank" rel="noopener" title="ResearchGate" aria-label="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i></a>
+        </div>
+      </nav>
+      <a class="so-foot__email" href="mailto:s.n.orfanoudakis@gmail.com">s.n.orfanoudakis@gmail.com</a>
+    </div>
+  </footer>
 </body>
 </html>
