@@ -290,7 +290,7 @@
     archive.className = 'so-news-archive';
     archive.innerHTML = `
       <div class="so-news-archive__head">
-        <span class="so-eyebrow">Earlier news</span>
+        <h3 class="so-news-archive__title">Earlier news</h3>
         <span class="so-news-archive__range">${range}</span>
       </div>
       <div class="so-news-archive__scroll" tabindex="0" role="region" aria-label="Earlier news">

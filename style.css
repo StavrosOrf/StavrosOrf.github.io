@@ -31,12 +31,11 @@
   --honor-gold-soft: #f7ebc4;
   --honor-gold-line: #dcbc5c;
 
-  --font-display: 'Fraunces', 'Times New Roman', Georgia, serif;
-  --font-accent:  'Instrument Serif', 'Times New Roman', Georgia, serif;
-  --font-body:    'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono:    'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-accent:  Georgia, 'Times New Roman', serif;
+  --font-body:    'Segoe UI', Arial, sans-serif;
+  --font-mono:    'Segoe UI', Arial, sans-serif;
 
-  --fs-eyebrow:   0.72rem;
   --fs-xs:        0.8125rem;
   --fs-sm:        0.9375rem;
   --fs-base:      1.0625rem;
@@ -156,7 +155,6 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   font-family: var(--font-display);
   font-size: 30px; font-weight: 600; line-height: 1;
   letter-spacing: -0.04em;
-  font-variation-settings: "opsz" 144;
 }
 .so-nav__word { display: flex; flex-direction: column; gap: 2px; }
 .so-nav__name {
@@ -313,9 +311,7 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
 
 .so-panel--teaching {
   background:
-    radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--rule) 24%, transparent) 1px, transparent 1.3px),
     linear-gradient(180deg, color-mix(in oklch, var(--paper) 90%, white) 0%, color-mix(in oklch, var(--grid-green-3) 32%, var(--paper-2)) 100%);
-  background-size: 14px 14px, auto;
 }
 .so-panel--teaching::before {
   background: linear-gradient(110deg, color-mix(in oklch, var(--grid-green) 8%, transparent) 0%, transparent 45%);
@@ -330,7 +326,6 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
 }
 
 .so-pagehead { margin-bottom: 48px; max-width: 780px; }
-.so-pagehead .so-eyebrow { margin-bottom: 10px; }
 .so-pagehead__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .so-pagehead__stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .so-panel .so-pagehead { margin-top: 0; }
@@ -343,21 +338,13 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
 .so-sectionhead--split { display: flex; justify-content: space-between; align-items: flex-end; }
 
 /* ---------- Type primitives ---------- */
-.so-eyebrow {
-  font-family: var(--font-body);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--grid-green);
-}
+
 .so-h1 {
   font-family: var(--font-display);
-  font-size: 64px; font-weight: 600;
+  font-size: clamp(40px, 4vw, 56px); font-weight: 600;
   line-height: 1.02; letter-spacing: -0.03em;
   color: var(--ink-2);
   margin: 0 0 14px;
-  font-variation-settings: "opsz" 144, "SOFT" 50;
 }
 .so-h1 em { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--grid-green); letter-spacing: -0.01em; }
 .so-h2 { font-family: var(--font-display); font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink-2); margin: 0; }
@@ -400,7 +387,7 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   grid-template-areas:
     "portrait text"
     "interests edu"
-    "quote quote";
+    "statement statement";
   gap: 56px;
   align-items: flex-start;
   padding: 24px 0 32px;
@@ -431,6 +418,7 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   display: flex; flex-direction: column; gap: 6px;
 }
 .so-intro__interests { grid-area: interests; }
+.so-interests-title { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink-2); }
 .so-intro__interests li {
   font-size: 14.5px;
   color: var(--ink);
@@ -444,11 +432,11 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
 }
 .so-intro__text { grid-area: text; padding-top: 8px; }
 .so-intro__role {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-size: 20px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
   color: var(--ink-2);
-  margin: -4px 0 22px;
+  margin: 0 0 22px;
 }
 .so-intro__text p {
   font-size: 17px;
@@ -505,26 +493,27 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   letter-spacing: 0.04em;
   color: var(--ink-3);
 }
-.so-intro__quote {
-  grid-column: 1 / -1;
-  grid-area: quote;
-  margin: 10px 0 0;
-  width: 100%;
-  max-width: none;
-  padding: 18px 22px 18px 24px;
-  border-left: 3px solid var(--grid-green);
-  background: var(--paper-2);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-  box-shadow: var(--sh-sm);
-  text-align: center;
-}
-.so-intro__quote blockquote {
+.so-intro__statement {
+  grid-area: statement;
+  justify-self: center;
+  width: min(100%, 54rem);
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 26px;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 60px);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-xl);
+  background: linear-gradient(160deg, var(--paper), var(--paper-2));
+  box-shadow: inset 0 0 0 5px var(--paper-2), var(--sh-sm);
   color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+.so-intro__statement p {
+  max-width: 52ch;
+  margin: 0 auto;
 }
 .so-intro__contact { margin-top: 18px !important; }
 
@@ -611,6 +600,7 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   gap: 12px;
   padding: 2px 8px 10px 4px;
 }
+.so-news-archive__title { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-2); }
 .so-news-archive__range {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -934,13 +924,13 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   border-width: 1px;
   box-shadow: none;
 }
-.so-pub__links a.so-btn:not([href*="arxiv.org"]):not([href*="github.com"]):not([href*="repository.tudelft.nl"]):not([href$=".pdf"]):not([href*="/files/"]),
+.so-pub__links a.so-btn:not(.so-btn--thesis):not([href*="arxiv.org"]):not([href*="github.com"]):not([href*="repository.tudelft.nl"]):not([href$=".pdf"]):not([href*="/files/"]),
 .so-project__links a.so-btn:not([href*="arxiv.org"]):not([href*="github.com"]):not([href*="repository.tudelft.nl"]):not([href$=".pdf"]):not([href*="/files/"]) {
   background: color-mix(in oklch, var(--delft-blue) 14%, var(--paper));
   color: color-mix(in oklch, var(--delft-blue) 76%, var(--ink));
   border-color: color-mix(in oklch, var(--delft-blue) 28%, var(--rule));
 }
-.so-pub__links a.so-btn:not([href*="arxiv.org"]):not([href*="github.com"]):not([href*="repository.tudelft.nl"]):not([href$=".pdf"]):not([href*="/files/"]):hover,
+.so-pub__links a.so-btn:not(.so-btn--thesis):not([href*="arxiv.org"]):not([href*="github.com"]):not([href*="repository.tudelft.nl"]):not([href$=".pdf"]):not([href*="/files/"]):hover,
 .so-project__links a.so-btn:not([href*="arxiv.org"]):not([href*="github.com"]):not([href*="repository.tudelft.nl"]):not([href$=".pdf"]):not([href*="/files/"]):hover {
   background: color-mix(in oklch, var(--delft-blue) 22%, var(--paper));
   color: color-mix(in oklch, var(--delft-blue) 86%, var(--ink));
@@ -965,6 +955,7 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
 .so-project__links a.so-btn[href*="github.com"]:hover {
   background: color-mix(in oklch, var(--grid-green) 24%, var(--paper));
 }
+.so-btn.so-btn--thesis,
 .so-pub__links a.so-btn[href$=".pdf"],
 .so-pub__links a.so-btn[href*="/files/"],
 .so-pub__links a.so-btn[href*="repository.tudelft.nl"],
@@ -975,6 +966,7 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   color: color-mix(in oklch, var(--signal-rust) 84%, var(--ink));
   border-color: color-mix(in oklch, var(--signal-rust) 30%, var(--rule));
 }
+.so-btn.so-btn--thesis:hover,
 .so-pub__links a.so-btn[href$=".pdf"]:hover,
 .so-pub__links a.so-btn[href*="/files/"]:hover,
 .so-pub__links a.so-btn[href*="repository.tudelft.nl"]:hover,
@@ -1198,16 +1190,6 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
 .so-theses .so-student__actions a.so-btn[href^="#pub-"]:hover {
   background: color-mix(in oklch, var(--delft-blue) 22%, var(--paper));
 }
-.so-theses .so-student__actions a.so-btn[href*="repository.tudelft.nl"],
-.so-theses .so-student__actions a.so-btn[href*="dias.library.tuc.gr"] {
-  background: color-mix(in oklch, var(--signal-rust) 14%, var(--paper));
-  color: color-mix(in oklch, var(--signal-rust) 82%, var(--ink));
-  border-color: color-mix(in oklch, var(--signal-rust) 30%, var(--rule));
-}
-.so-theses .so-student__actions a.so-btn[href*="repository.tudelft.nl"]:hover,
-.so-theses .so-student__actions a.so-btn[href*="dias.library.tuc.gr"]:hover {
-  background: color-mix(in oklch, var(--signal-rust) 22%, var(--paper));
-}
 .so-theses .so-student__actions a.so-btn.so-related-paper {
   background: color-mix(in oklch, var(--signal-amber) 34%, var(--paper));
   color: color-mix(in oklch, var(--signal-amber) 88%, var(--ink));
@@ -1239,7 +1221,7 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   border: 1px solid var(--rule);
   border-radius: var(--r-md);
   overflow-x: auto;
-  font-family: var(--font-mono);
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
   font-size: 12.5px;
   line-height: 1.65;
   color: var(--ink-2);
@@ -1263,7 +1245,6 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
   gap: 16px;
   margin-bottom: 16px;
 }
-.so-cite-dialog__head .so-eyebrow { margin-bottom: 8px; }
 .so-cite-dialog__close {
   width: 36px;
   height: 36px;
@@ -1315,7 +1296,6 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
     border-radius: 0;
     scroll-margin-top: 84px;
   }
-  .so-panel--teaching { background-size: 11px 11px, auto; }
   .so-intro {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -1323,14 +1303,12 @@ a:hover { color: var(--delft-blue-2); text-decoration-color: var(--delft-blue-2)
       "text"
       "edu"
       "interests"
-      "quote";
+      "statement";
     gap: 32px;
   }
   .so-home .so-rule { margin: 28px 0 22px; }
   .so-intro__portrait { width: 220px; height: 280px; padding: 8px; }
   .so-intro__edu { grid-template-columns: 1fr; max-width: 640px; }
-  .so-intro__quote { padding: 16px 18px 16px 20px; }
-  .so-intro__quote blockquote { font-size: 21px; }
   .so-project { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
   .so-h1 { font-size: 44px; }
   .so-h2 { font-size: 28px; }
@@ -1429,7 +1407,6 @@ html[data-theme="dark"] .so-project__thumb--figure:focus-visible {
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  font-variation-settings: "opsz" 144;
   color: var(--ink-2);
   margin-bottom: 18px;
 }
